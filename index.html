@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkillSwap — Peer Skill Exchange & Time-Credit Platform</title>
+  <meta name="description" content="Teach What You Know. Learn What You Love. A peer-to-peer student skill exchange powered by time credits.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-brand">
+        <img src="assets/images/logo.svg" alt="SkillSwap Logo" class="brand-logo" width="38" height="38">
+        <div class="brand-text">
+          <span class="brand-name">SkillSwap</span>
+          <span class="brand-roll">Roll No: 2601070045</span>
+        </div>
+        <button id="sidebar-close-btn" class="icon-btn mobile-only" type="button" aria-label="Close menu">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item is-active" data-view="dashboard" type="button">
+          <i data-lucide="layout-dashboard"></i>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="marketplace" type="button">
+          <i data-lucide="compass"></i>
+          <span>Skill Marketplace</span>
+        </button>
+        <button class="nav-item" data-view="wallet" type="button">
+          <i data-lucide="wallet"></i>
+          <span>My Wallet</span>
+        </button>
+        <button class="nav-item" data-view="sessions" type="button">
+          <i data-lucide="calendar-check"></i>
+          <span>My Sessions</span>
+          <span id="nav-sessions-badge" class="nav-badge" hidden>0</span>
+        </button>
+        <button class="nav-item" data-view="mentor" type="button">
+          <i data-lucide="graduation-cap"></i>
+          <span>Mentor Desk</span>
+          <span id="nav-mentor-badge" class="nav-badge" hidden>0</span>
+        </button>
+        <button class="nav-item" data-view="leaderboard" type="button">
+          <i data-lucide="trophy"></i>
+          <span>Leaderboard</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="integrity-pill" title="Balance = Initial Credits + Sum of Ledger">
+          <i data-lucide="shield-check"></i>
+          <span>Ledger-Verified Credits</span>
+        </div>
+        <button id="reset-demo-btn" class="btn btn-ghost btn-sm btn-full" type="button">
+          <i data-lucide="rotate-ccw"></i>
+          <span>Reset Demo Data</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="sidebar-open-btn" class="icon-btn mobile-only" type="button" aria-label="Open menu">
+            <i data-lucide="menu"></i>
+          </button>
+          <div>
+            <h1 id="topbar-title" class="topbar-title">Dashboard</h1>
+            <p id="topbar-subtitle" class="topbar-subtitle">Overview of your time credits and sessions</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <!-- Member Switcher -->
+          <div class="member-switcher">
+            <img id="topbar-member-avatar" src="" alt="Member avatar" class="avatar-sm">
+            <label for="member-select" class="sr-only">Switch demo member</label>
+            <select id="member-select" class="member-select" aria-label="Switch demo member"></select>
+          </div>
+
+          <!-- Live Wallet Balance Pill -->
+          <button id="topbar-wallet-pill" class="wallet-pill" type="button" title="View My Wallet">
+            <i data-lucide="coins"></i>
+            <span id="topbar-balance">10</span>
+            <span class="wallet-pill-label">Credits</span>
+          </button>
+
+          <!-- Notification Bell -->
+          <div class="notification-wrapper">
+            <button id="notification-btn" class="icon-btn" type="button" aria-label="Notifications" aria-expanded="false">
+              <i data-lucide="bell"></i>
+              <span id="notification-dot" class="notification-dot" hidden>0</span>
+            </button>
+            <div id="notification-dropdown" class="notification-dropdown" hidden>
+              <div class="notification-header">
+                <span>Notifications</span>
+                <button id="mark-notifications-read" class="text-btn" type="button">Mark all read</button>
+              </div>
+              <div id="notification-list" class="notification-list"></div>
+            </div>
+          </div>
+
+          <!-- Dark Mode Toggle -->
+          <button id="dark-mode-toggle" class="icon-btn" type="button" aria-label="Toggle dark mode" title="Toggle Dark Mode">
+            <i data-lucide="moon"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Views Container -->
+      <main class="content-area">
+        <!-- 1. DASHBOARD VIEW -->
+        <section id="view-dashboard" class="view is-active">
+          <!-- Hero / Landing Banner -->
+          <div class="hero-card">
+            <div class="hero-content">
+              <div class="hero-badges">
+                <span class="badge badge-indigo">SkillSwap</span>
+                <span class="badge badge-neutral">Roll No: 2601070045</span>
+              </div>
+              <h2 class="hero-tagline">Teach What You Know. Learn What You Love.</h2>
+              <p class="hero-description">
+                A peer-to-peer student skill exchange powered by time credits. Every member starts with
+                <strong>10 credits</strong>—spend credits to book 1-on-1 sessions and earn credits back when you mentor peers.
+              </p>
+              <div class="hero-actions">
+                <button class="btn btn-primary" data-go-view="marketplace" type="button">
+                  <i data-lucide="compass"></i>
+                  <span>Explore Marketplace</span>
+                </button>
+                <button class="btn btn-secondary" data-go-view="mentor" type="button">
+                  <i data-lucide="plus-circle"></i>
+                  <span>Offer a Skill</span>
+                </button>
+              </div>
+            </div>
+            <div class="hero-welcome-box">
+              <div class="hero-member-row">
+                <img id="dash-member-avatar" src="" alt="" class="avatar-lg">
+                <div>
+                  <span class="eyebrow">Signed in as Demo Member</span>
+                  <h3 id="dash-welcome-name">Welcome back, Ankush</h3>
+                  <span id="dash-member-id" class="muted-text">ID: M001</span>
+                </div>
+              </div>
+              <div class="hero-balance-row">
+                <span>Available Time Credits</span>
+                <strong id="dash-balance-big">10 Credits</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- KPI Stats Grid -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon stat-indigo"><i data-lucide="coins"></i></div>
+              <div class="stat-body">
+                <span class="stat-label">Credit Balance</span>
+                <strong id="stat-balance" class="stat-value">10</strong>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon stat-sky"><i data-lucide="calendar-clock"></i></div>
+              <div class="stat-body">
+                <span class="stat-label">Upcoming Sessions</span>
+                <strong id="stat-upcoming" class="stat-value">0</strong>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon stat-emerald"><i data-lucide="check-circle-2"></i></div>
+              <div class="stat-body">
+                <span class="stat-label">Sessions Completed</span>
+                <strong id="stat-completed" class="stat-value">0</strong>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon stat-violet"><i data-lucide="award"></i></div>
+              <div class="stat-body">
+                <span class="stat-label">Skills Taught / Learned</span>
+                <strong id="stat-taught-learned" class="stat-value">0 / 0</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dashboard 2-Column Grid -->
+          <div class="dashboard-grid">
+            <!-- Upcoming Sessions Calendar / Timeline -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Upcoming Sessions Calendar</h3>
+                  <p class="card-subtitle">Your scheduled learning &amp; mentoring sessions</p>
+                </div>
+                <button class="text-btn" data-go-view="sessions" type="button">View all</button>
+              </div>
+              <div id="dash-upcoming-list" class="stack-list"></div>
+            </div>
+
+            <!-- Recent Transactions -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Recent Transactions</h3>
+                  <p class="card-subtitle">Latest credit ledger activity</p>
+                </div>
+                <button class="text-btn" data-go-view="wallet" type="button">Open wallet</button>
+              </div>
+              <div id="dash-recent-tx" class="stack-list"></div>
+            </div>
+          </div>
+
+          <!-- Recommended Skills -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Recommended Skills for You</h3>
+                <p class="card-subtitle">Personalized picks based on your booking interests and top-rated mentors</p>
+              </div>
+              <button class="text-btn" data-go-view="marketplace" type="button">Browse all</button>
+            </div>
+            <div id="dash-recommended-grid" class="recommended-grid"></div>
+          </div>
+        </section>
+
+        <!-- 2. SKILL MARKETPLACE VIEW -->
+        <section id="view-marketplace" class="view">
+          <div class="toolbar card">
+            <div class="search-box">
+              <i data-lucide="search"></i>
+              <input id="market-search" type="search" placeholder="Search by skill title or mentor name..." aria-label="Search skills or mentors">
+            </div>
+            <div class="filter-group">
+              <select id="market-category" class="select-input" aria-label="Filter by category">
+                <option value="all">All Categories</option>
+              </select>
+              <select id="market-level" class="select-input" aria-label="Filter by skill level">
+                <option value="all">All Levels</option>
+              </select>
+              <select id="market-sort" class="select-input" aria-label="Sort offers">
+                <option value="featured">Sort: Featured</option>
+                <option value="cost-asc">Credit Cost: Low to High</option>
+                <option value="cost-desc">Credit Cost: High to Low</option>
+                <option value="rating-desc">Rating: Highest First</option>
+                <option value="rating-asc">Rating: Lowest First</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="results-bar">
+            <span id="market-results-count" class="muted-text">Showing 0 skills</span>
+            <button id="market-clear-filters" class="text-btn" type="button" hidden>Clear filters</button>
+          </div>
+
+          <div id="marketplace-grid" class="marketplace-grid"></div>
+        </section>
+
+        <!-- 3. MY WALLET VIEW -->
+        <section id="view-wallet" class="view">
+          <div class="wallet-summary-grid">
+            <div class="stat-card">
+              <div class="stat-icon stat-indigo"><i data-lucide="wallet"></i></div>
+              <div class="stat-body">
+                <span class="stat-label">Current Balance</span>
+                <strong id="wallet-balance" class="stat-value">10 Credits</strong>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon stat-emerald"><i data-lucide="trending-up"></i></div>
+              <div class="stat-body">
+                <span class="stat-label">Total Earned</span>
+                <strong id="wallet-earned" class="stat-value">0 Credits</strong>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon stat-rose"><i data-lucide="trending-down"></i></div>
+              <div class="stat-body">
+                <span class="stat-label">Total Spent</span>
+                <strong id="wallet-spent" class="stat-value">0 Credits</strong>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon stat-amber"><i data-lucide="rotate-ccw"></i></div>
+              <div class="stat-body">
+                <span class="stat-label">Total Refunds</span>
+                <strong id="wallet-refunds" class="stat-value">0 Credits</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Complete Transaction Ledger</h3>
+                <p id="wallet-ledger-formula" class="card-subtitle">
+                  Balance = 10 initial + 0 ledger = 10 credits
+                </p>
+              </div>
+              <button id="export-csv-btn" class="btn btn-secondary btn-sm" type="button">
+                <i data-lucide="download"></i>
+                <span>Export CSV</span>
+              </button>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Transaction ID</th>
+                    <th>Type</th>
+                    <th>Amount</th>
+                    <th>Date &amp; Time</th>
+                    <th>Booking ID</th>
+                    <th>Description</th>
+                  </tr>
+                </thead>
+                <tbody id="wallet-tx-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. MY SESSIONS VIEW -->
+        <section id="view-sessions" class="view">
+          <div class="tabs-bar">
+            <div class="tabs" role="tablist" aria-label="Session status filter">
+              <button class="tab-btn is-active" data-session-tab="all" type="button">All Sessions</button>
+              <button class="tab-btn" data-session-tab="upcoming" type="button">Upcoming</button>
+              <button class="tab-btn" data-session-tab="completed" type="button">Completed</button>
+              <button class="tab-btn" data-session-tab="cancelled" type="button">Cancelled</button>
+            </div>
+            <span class="muted-text policy-note">
+              <i data-lucide="info"></i>
+              Cancel &ge;2h before: 100% refund &bull; &lt;2h before: 50% (floored)
+            </span>
+          </div>
+
+          <div id="sessions-list" class="sessions-list"></div>
+        </section>
+
+        <!-- 5. MENTOR DESK VIEW -->
+        <section id="view-mentor" class="view">
+          <div class="mentor-layout">
+            <!-- Create Skill Offer Form -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Create New Skill Offer</h3>
+                  <p class="card-subtitle">Publish a skill to the marketplace and earn credits</p>
+                </div>
+              </div>
+              <form id="create-offer-form" class="form-stack" novalidate>
+                <div class="form-group">
+                  <label for="offer-title">Skill Title <span class="req">*</span></label>
+                  <input id="offer-title" type="text" maxlength="80" placeholder="e.g., React Hooks Workshop" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="offer-description">Description <span class="req">*</span></label>
+                  <textarea id="offer-description" rows="3" maxlength="400" placeholder="What will the learner achieve in this session?" required></textarea>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="offer-category">Category <span class="req">*</span></label>
+                    <select id="offer-category" required></select>
+                  </div>
+                  <div class="form-group">
+                    <label for="offer-level">Skill Level <span class="req">*</span></label>
+                    <select id="offer-level" required></select>
+                  </div>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="offer-duration">Duration <span class="req">*</span></label>
+                    <select id="offer-duration" required>
+                      <option value="30">30 minutes</option>
+                      <option value="60" selected>60 minutes</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="offer-cost">Credit Cost (1–5) <span class="req">*</span></label>
+                    <input id="offer-cost" type="number" min="1" max="5" step="1" value="2" required>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <div class="slot-builder-header">
+                    <label>Available Future Time Slots <span class="req">*</span></label>
+                    <button id="add-form-slot-btn" class="btn btn-ghost btn-xs" type="button">
+                      <i data-lucide="plus"></i> Add Slot
+                    </button>
+                  </div>
+                  <div id="form-slots-container" class="form-slots-container"></div>
+                  <small class="form-hint">At least one valid future date &amp; time slot is required.</small>
+                </div>
+
+                <button class="btn btn-primary btn-full" type="submit">
+                  <i data-lucide="sparkles"></i>
+                  <span>Publish Skill Offer</span>
+                </button>
+              </form>
+            </div>
+
+            <!-- Manage Bookings & My Offers -->
+            <div class="mentor-right-col">
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h3 class="card-title">Manage Mentor Bookings</h3>
+                    <p class="card-subtitle">Sorted by session start time. Mark Completed after start time to earn credits.</p>
+                  </div>
+                </div>
+                <div id="mentor-bookings-list" class="stack-list"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h3 class="card-title">My Published Offers</h3>
+                    <p class="card-subtitle">Add extra time slots to your existing offers</p>
+                  </div>
+                </div>
+                <div id="mentor-offers-list" class="stack-list"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. LEADERBOARD VIEW -->
+        <section id="view-leaderboard" class="view">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Mentor Leaderboard</h3>
+                <p class="card-subtitle">Ranked by completed teaching sessions, credits earned, and learner ratings</p>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Rank</th>
+                    <th>Mentor</th>
+                    <th>Completed Sessions</th>
+                    <th>Credits Earned</th>
+                    <th>Active Offers</th>
+                    <th>Avg Rating</th>
+                  </tr>
+                </thead>
+                <tbody id="leaderboard-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- OFFER DETAIL & BOOKING MODAL -->
+  <div id="offer-modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="offer-modal-title">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <div>
+          <span id="offer-modal-category" class="badge badge-indigo">Category</span>
+          <h2 id="offer-modal-title" class="modal-title">Skill Title</h2>
+        </div>
+        <button id="offer-modal-close" class="icon-btn" type="button" aria-label="Close modal">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div id="offer-modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- RATING MODAL -->
+  <div id="rating-modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="rating-modal-title">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h2 id="rating-modal-title" class="modal-title">Rate Completed Session</h2>
+        <button id="rating-modal-close" class="icon-btn" type="button" aria-label="Close rating modal">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p id="rating-modal-desc" class="muted-text"></p>
+        <div id="star-picker" class="star-picker" role="radiogroup" aria-label="Star rating">
+          <button type="button" class="star-btn" data-stars="1" aria-label="1 star"><i data-lucide="star"></i></button>
+          <button type="button" class="star-btn" data-stars="2" aria-label="2 stars"><i data-lucide="star"></i></button>
+          <button type="button" class="star-btn" data-stars="3" aria-label="3 stars"><i data-lucide="star"></i></button>
+          <button type="button" class="star-btn" data-stars="4" aria-label="4 stars"><i data-lucide="star"></i></button>
+          <button type="button" class="star-btn" data-stars="5" aria-label="5 stars"><i data-lucide="star"></i></button>
+        </div>
+        <div class="modal-actions">
+          <button id="rating-modal-cancel" class="btn btn-secondary" type="button">Cancel</button>
+          <button id="rating-modal-submit" class="btn btn-primary" type="button">Submit Rating</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD SLOT MODAL -->
+  <div id="add-slot-modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="add-slot-modal-title">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h2 id="add-slot-modal-title" class="modal-title">Add Time Slot</h2>
+        <button id="add-slot-modal-close" class="icon-btn" type="button" aria-label="Close modal">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <form id="add-slot-form" class="modal-body form-stack">
+        <p id="add-slot-offer-name" class="muted-text"></p>
+        <div class="form-group">
+          <label for="add-slot-datetime">Future Date &amp; Start Time <span class="req">*</span></label>
+          <input id="add-slot-datetime" type="datetime-local" required>
+        </div>
+        <div class="modal-actions">
+          <button id="add-slot-cancel" class="btn btn-secondary" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Add Slot</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- CONFIRMATION DIALOG MODAL -->
+  <div id="confirm-modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h2 id="confirm-modal-title" class="modal-title">Confirm Action</h2>
+        <button id="confirm-modal-close" class="icon-btn" type="button" aria-label="Close confirmation">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-modal-message" class="confirm-message"></p>
+        <div class="modal-actions">
+          <button id="confirm-modal-cancel" class="btn btn-secondary" type="button">Cancel</button>
+          <button id="confirm-modal-ok" class="btn btn-primary" type="button">Confirm</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+</body>
+</html>
